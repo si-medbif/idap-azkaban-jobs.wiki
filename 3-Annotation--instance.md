@@ -30,9 +30,9 @@ sudo gsutil -m cp -r gs://pilotwgs/Tools/vep/.vep/dbscSNV/* /data/vep/.vep/dbscS
 #sudo mkdir /data/vep/.vep/homo_sapiens/
 sudo gsutil -m cp -r gs://pilotwgs/Tools/vep/.vep/homo_sapiens/90_GRCh37/ /data/vep/.vep/homo_sapiens/
 
-`#homo_sapiens_ref (RefSeq transcripts) มีสอง Version 90_GRCh38 90_GRCh37`
-`#sudo mkdir /data/vep/.vep/homo_sapiens_refseq/`
-`sudo gsutil -m cp -r gs://pilotwgs/Tools/vep/.vep/homo_sapiens_refseq/90_GRCh37/ /data/vep/.vep/homo_sapiens_refseq/`
+#homo_sapiens_ref (RefSeq transcripts) มีสอง Version 90_GRCh38 90_GRCh37
+#sudo mkdir /data/vep/.vep/homo_sapiens_refseq/`
+sudo gsutil -m cp -r gs://pilotwgs/Tools/vep/.vep/homo_sapiens_refseq/90_GRCh37/ /data/vep/.vep/homo_sapiens_refseq/
 
 #MaxEntScan  
 #sudo mkdir /data/vep/.vep/MaxEntScan/
