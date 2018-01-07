@@ -1,13 +1,21 @@
-### Annotation  instance
+## Annotation  instance
 Original image name =>  instance-annotation-master
+### SYSTEM REQUIREMENTS
+**MINIMUM:**  
+      -OS: Linux (Debian , Ubuntu)   
+      -Processor: 2+ Cores  
+      -Memory: 8+ GB RAM  
+      -Hard Drive: 100+ GB HD space  
+      -Other Requirements:  
 
-***
+## What's Included
+* **Snpeff**
+* **Vep**
+  * dbNSFP 
+  * dbscSNV
+* **Gemini** 
 
-
-START INSTANCE 
-ตอนนี้จะเลือก clone หรือ create จาก image ก็ได้ครับ 
-
-   start up script 
+##    start up script 
    #!/bin/bash
 
    #system
