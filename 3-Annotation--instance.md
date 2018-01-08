@@ -63,7 +63,7 @@ java -Xmx60G -jar  /mnt/speedSeq_data/gemini/extools/snpEff/snpEff/snpEff.jar -c
 ```
 
 
-3.**GEMINI Workflow**
+**3.GEMINI Workflow**  
 
 As version 0.12.2 of GEMINI it is required that your input VCF file undergo additional preprocessing such that multi-allelic variants are decomposed and normalized using the vt toolset from the Abecasis lab. Note that we have also decomposed and normalized all of the VCF-based annotation files (e.g., ExAC, dbSNP, ClinVar, etc.) so that variants and alleles are properly annotated and we minimize false negative and false positive annotations. For a great discussion of why this is necessary, please read this blog post from Eric Minikel in Daniel MacArthur’s lab.
 
@@ -72,8 +72,11 @@ If working with GATK VCFs, you need to correct the AD INFO tag definition to pla
 Decompose the original VCF such that variants with multiple alleles are expanded into distinct variant records; one record for each REF/ALT combination.
 Normalize the decomposed VCF so that variants are left aligned and represented using the most parsimonious alleles.
 Annotate with VEP or snpEff.
-bgzip and tabix.
-A workflow for the above steps is given below.
+bgzip and tabix.  
+A workflow for the above steps is given below.  
+```bash
+#!/bin/bash
+
 # setup
 VCF=/path/to/my.vcf
 NORMVCF=/path/to/my.norm.vcf.gz
@@ -99,19 +102,19 @@ gemini query -q "select chrom, start, end, ref, alt, (gts).(*) from variants" \
                           gt_types.dad == HET and \
                           gt_types.kid == HOM_ALT" \
              $db
+```
 
-
-4.**The GEMINI browser interface**
-gemini browser my.db --use builtin
-GEMINI also allows to third_party genome browsers such as
-scout
-puzzle
-
+**4.The GEMINI browser interface**  
+```
+# localhost
+gemini browser my.db --use builtin  
+# on specific IP and Port 
 gemini browser my.db --host $internal-IP --port 8088 [--use puzzle]
-Don't forget to allow HTTP and port on firewall
+```
+GEMINI also allows to third_party genome browsers such as **scout** and **puzzle**  
+> Don't forget to allow HTTP and port on firewall
 
-
-
+***
 ##    Startup Script 
     #!/bin/bash
     #system
