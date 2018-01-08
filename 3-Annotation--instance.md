@@ -10,7 +10,7 @@ Original image name =>  instance-annotation-master
       -Other Requirements:  
 
 ## What's Included
-* **Snpeff**
+* **Snpeff / Snpsift**
 * **Vep**
   * dbNSFP 
   * dbscSNV
@@ -21,10 +21,63 @@ Original image name =>  instance-annotation-master
 * **Gemini** 
 
 ## About Tools
-This section describes how we install each tools and mention some keynotes, if your want to ssh to the instance and execute annotation process manually.(Can skip this part if you just want to use existing pipeline)  
+This section describes how we install each tools and mention some keynotes, if your want to ssh to the instance and execute annotation process manually. 
  
 ### Snpeff
+Full document => official link
+
+SnpEff
+Installing SnpEff
+```
+# Download latest version
+wget http://sourceforge.net/projects/snpeff/files/snpEff_latest_core.zip
+
+# Unzip file
+unzip snpEff_latest_core.zip
+```
+Configuration (snpEff.config)
+> Usually you do NOT need to change the configuration. Some peoeple may need to change the location of the databases (data.dirparameter). By default, this parameter points to the data directory where you installed the tool (i.e. in unix systems, this is ./data). If you want to change this, you can edit the snpEff.config file and change the data_dir entry:  
+
+```bash
+#---
+# Databases are stored here
+# E.g.: Information for 'hg19' is stored in data_dir/hg19/
+#
+# You can use tilde ('~') as first character to refer to your home directory. 
+# Also, a non-absolute path will be relative to config's file dir
+# 
+#---
+
+data.dir = /data/snpeff/
+```
+
+Downloading SnpEff databases
+> By default SnpEff automatically downloads and installs the database for you, so you don't need to do it manually.
+
+You can also see all available databases by running the following command (once SnpEff has been installed):  
+```java
+java -jar snpEff.jar databases
+```
+
+Databases can be downloaded in three different ways:
+The easiest way is to let SnpEff download and install databases automatically
+You can pre-install databases manually using the 'SnpEff download' command (once SnpEff is installed). E.g. to donload the human genome database:
+java -jar snpEff.jar download GRCh38.76
+Note: Current human genome version at the time of writng is GRCh38.76.
+Manual download: You can browse all available databases here. Make sure the database version matches your SnpEff version (e.g. do not use a 2.1 database with SnpEff 3..0).
+Usage example
+ sudo java -Xmx4g -jar snpEff.jar -c snpEff.config -v GRCh38.p7.RefSeq examples/cancer.vcf > examples/cancer.ann.vcf 
+
+
+Snpsift
+
+snpsift document => official link
+***
+
 ### Vep
+
+***
+
 ### Gemini
 See full documents => [Gemini Official](https://gemini.readthedocs.io/en/latest/)  
 **0. Pre-request**  
