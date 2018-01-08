@@ -32,4 +32,4 @@ Maintainer-Guidelines
     * 90_GRCh38
   * MaxEntScan  
   * Plugins 
-    * all pulgins from VEP
+    * all plugins from VEP
