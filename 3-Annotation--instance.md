@@ -13,19 +13,23 @@ Original image name =>  instance-annotation-master
 * **Vep**
   * dbNSFP 
   * dbscSNV
+  * MaxEntScan  
+  * Plugins 
+  * homo_sapiens   
+  * homo_sapiens_ref 
 * **Gemini** 
 
-##    start up script 
-   #!/bin/bash
 
-   #system
-   #sudo gsutil -m cp gs://pilotwgs/Tools/GenomeAnalysisTK-3.8-0.tar.bz2 /data/
+##    Startup Script 
+    #!/bin/bash
+    #system
+    #sudo gsutil -m cp gs://pilotwgs/Tools/GenomeAnalysisTK-3.8-0.tar.bz2 /data/
 
-   #*********** snpeff ***********
-   # มี สาม database GRCh37.75  GRCh38.86  GRCh38.p7.RefSeq
+    # snpeff 
+    # support  GRCh37.75 / GRCh38.86  / GRCh38.p7.RefSeq databases ถ้าจะเล่นกับ versionอื่นต้องโหลดเพิ่มเอง
     sudo gsutil -m cp -r gs://pilotwgs/Tools/snpeff/GRCh37.75/ /data/snpeff/
 
-    #*********** vep ***************`
+    # vep 
     #dbNSFP มี สอง file ใช้สำหรับคนละ  Version hg19 => 2_9	/ Grch38 => 3_4
     #sudo mkdir /data/vep/.vep/dbNSFP/
     sudo gsutil -m cp -r gs://pilotwgs/Tools/vep/.vep/dbNSFP/2_9hg19/2.9_x/ 	/data/vep/.vep/dbNSFP/
@@ -58,8 +62,3 @@ Original image name =>  instance-annotation-master
 	#**** cheating ****
 	sudo chmod 777 -R /data/
 
-Caution
-1. อย่าลืมใส่ label
-2. ดู location ของ instance ให้ดี
-3. Allow Fire wall rule 
-4. Allow full access to all Cloud APIs
