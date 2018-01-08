@@ -14,5 +14,22 @@ Maintainer-Guidelines
 * /opt/gemini/
 ### Resource for Gemini 
 * /data/gemini/gemini_data/
-### Known Issues 
-High disk space usage  : SQLite file 
+
+### VEP directory 
+* /opt/ensembl-vep
+### Resource for VEP ( .VEP)  
+* /data/vep/.vep  
+ในนี้จะมี sub directory  
+  * * dbNSFP  
+   * * * 2.9_X สำหรับ HG19
+   *** 3.4a สำหรับ HG38
+* * dbscSNV
+* * homo_sapiens_refseq  
+* * * 90_GRCh37  
+* * * 90_GRCh38
+* * homo_sapiens 
+* * * 90_GRCh37  
+* * * 90_GRCh38
+* * MaxEntScan  
+* * Plugins 
+all pulgins from VEP
