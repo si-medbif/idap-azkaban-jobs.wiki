@@ -100,8 +100,10 @@ sudo  cpan install Module::Build
 sudo  cpan install Bio::Root::Version
 ```
 
-**2.2 Installation**
+**2.2 Installation**  
+```bash
 sudo perl INSTALL.pl --AUTO acfp --SPECIES homo_sapiens --ASSEMBLY GRCh38 --PLUGINS all --CACHEDIR /data/vep/.vep/
+```
 
 Flag  Alternate   Description
 ```
@@ -115,10 +117,45 @@ Flag  Alternate   Description
 --CACHEDIR [dir] | -c | By default the script will install the cache files in the 
 ```
 
+### 2.3 Install additional resource
+Full Document => [official link](https://asia.ensembl.org/info/docs/tools/vep/script/vep_cache.html)  
+**Reference file**  
+It is also simple to download and set up caches without using the installer. By default, VEP searches for caches in `$HOME/.vep; `to use a different directory when running VEP, use `--dir_cache`.  
+
+```bash
+cd $HOME/.vep
+curl -O ftp://ftp.ensembl.org/pub/release-91/variation/VEP/homo_sapiens_vep_91_GRCh38.tar.gz
+tar xzf homo_sapiens_vep_91_GRCh38.tar.gz
+```
+
+**dbNSFP**  
+ Note that the 3.x releases of dbNSFP use GRCh38/hg38 coordinates; to use
+ this plugin with GRCh37/hg19 data, please download instead one of the 2.9.x
+ releases of dbNSFP  
+```bash
+ wget ftp://dbnsfp:dbnsfp@dbnsfp.softgenetics.com/dbNSFPv3.2a.zip  && \
+unzip dbNSFPv3.2a.zip  && \
+ head -n1 dbNSFP3.2a_variant.chr1 > h  && \
+cat dbNSFP3.2a_variant.chr* | grep -v ^#chr | sort -k1,1 -k2,2n - | cat h - | bgzip -c > dbNSFP.gz  && \
+   tabix -s 1 -b 2 -e 2 dbNSFP.gz
+```
+
+usage: `--plugin dbNSFP,/path/to/dbNSFP.gz`  
+Some tips:  
+IF see => Sort Big files,` /tmp/sortA3aLjF: No space left on device`
+please use any solution below
+```bash
+There are several options, but no matter which one(s) you choose, `sort` needs some space to work.
+The -T option allows you to specify somewhere else besides /tmp for `sort` to put its stuff.
+The -S option may allow you to tell `sort` to use more memory instead of disk space, though it may already use as much as it can finagle.``
+The --compress-program option, tells `sort` to compress its temp files using whatever compressor you tell it to use.
+Sounds like you want the -T option most of all. Check the man page for more info on these.
+```
+
 
 **dbSscSNV**  
 Plugin url: https://raw.githubusercontent.com/Ensembl/VEP_plugins/release/86/dbscSNV.pm  
-Available from dbNSFP: `wget ftp://dbnsfp:dbnsfp@dbnsfp.softgenetics.com/dbscSNV.zip  `
+Available from dbNSFP: `wget ftp://dbnsfp:dbnsfp@dbnsfp.softgenetics.com/dbscSNV.zip`  
 Process as follows:  
 ```bash
 unzip dbscSNV.zip && \
@@ -137,7 +174,7 @@ Usage: `--plugin GeneSplicer,/path/to/genesplicer/bin,/path/to/genesplicer/human
 
 **MaxEntScan**  
 Plugin url: https://raw.githubusercontent.com/Ensembl/VEP_plugins/release/86/MaxEntScan.pm  
-available from MIT:` wget -O MaxEntScan.tar.gz http://genes.mit.edu/burgelab/maxent/download/fordownload.tar.g`z    
+available from MIT:` wget -O MaxEntScan.tar.gz http://genes.mit.edu/burgelab/maxent/download/fordownload.tar.gz`   
 Unpack to directory :`tar -xzf   MaxEntScan.tar.gz `  
 Usage: `--plugin MaxEntScan,/path/to/maxentscan/dir`  
 
