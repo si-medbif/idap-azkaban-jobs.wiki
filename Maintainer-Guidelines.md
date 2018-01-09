@@ -2,7 +2,7 @@ Maintainer-Guidelines
 
 
 
-## **Annotation Image **
+## Annotation Image
 ### SnpEff & SnpSift directory 
 * /opt/snpeff/snpeff.jar
 * /opt/snpeff/snpsift.jar
