@@ -218,7 +218,7 @@ java -Xmx60G -jar  /mnt/speedSeq_data/gemini/extools/snpEff/snpEff/snpEff.jar -c
 ```
 
 
-**3.GEMINI Workflow**  
+**3. GEMINI Workflow**  
 
 As version 0.12.2 of GEMINI it is required that your input VCF file undergo additional preprocessing such that multi-allelic variants are decomposed and normalized using the vt toolset from the Abecasis lab. Note that we have also decomposed and normalized all of the VCF-based annotation files (e.g., ExAC, dbSNP, ClinVar, etc.) so that variants and alleles are properly annotated and we minimize false negative and false positive annotations. For a great discussion of why this is necessary, please read this blog post from Eric Minikel in Daniel MacArthur’s lab.
 
