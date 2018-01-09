@@ -58,7 +58,7 @@ See => [download link](https://sourceforge.net/projects/bio-bwa/files/)
 **3.2 How to run / interpret**   
 See  => [official link](http://archive.broadinstitute.org/cancer/cga/mutect_run)    
 
-### 4. Samtoosl  
+## 4. Samtoosl  
 See full documents => [official link](http://samtools.sourceforge.net/)  
 
 **4.1 Installation**  
@@ -68,7 +68,7 @@ See => [download link](http://www.htslib.org/download/)
 See  => [official link](http://www.htslib.org/doc/#manual-pages)    
 
 
-### 5. Picard
+## 5. Picard
 See full documents => [official link](http://broadinstitute.github.io/picard/)  
 
 **5.1 Installation**  
@@ -83,7 +83,7 @@ java jvm-args -jar picard.jar PicardToolName OPTION1=value1 OPTION2=value2...
 ```
 
 
-### 6. SpeedSeq
+## 6. SpeedSeq
 See full documents => [official link](https://github.com/hall-lab/speedseq)  
 
 **6.1 Installation**  
