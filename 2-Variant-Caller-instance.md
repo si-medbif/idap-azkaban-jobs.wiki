@@ -21,60 +21,23 @@ Original image name =>  instance-variantcaller-master
 ## About Tools
 This section describes how we install each tools and mention some keynotes, if your want to ssh to the instance and execute annotation process manually. 
  
-## 1.Snpeff / Snpsift
-Full Document => [official link](http://snpeff.sourceforge.net/index.html)
+## 1. GATK & pipeline
+Full Document => [official link](https://software.broadinstitute.org/gatk/)  
+**Note**
+> Note that indel realignment is no longer necessary for variant discovery if you plan to use a variant caller that performs a haplotype assembly step, such as HaplotypeCaller or MuTect2. However it is still required when using legacy callers such as UnifiedGenotyper or the original MuTect.
 
-### 1.1 SnpEff
-**1.1.1 Installing SnpEff**
-```
-# Download latest version
-wget http://sourceforge.net/projects/snpeff/files/snpEff_latest_core.zip
+1.1. **Recommended sets of known sites per tool**  
+Summary table  
 
-# Unzip file
-unzip snpEff_latest_core.zip
-```
-Configuration (snpEff.config)
-> Usually you do NOT need to change the configuration. Some peoeple may need to change the location of the databases (data.dirparameter). By default, this parameter points to the data directory where you installed the tool (i.e. in unix systems, this is ./data). If you want to change this, you can edit the snpEff.config file and change the data_dir entry:  
+| Tool | DBSNP129 | DVSNP>132 | Mills_indels | 1KG_indels | HapMap | Omni |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| RealignerTargetCreator |  |  | X | X |  | 
+| IndelRealigner |  |  | X | X |  | 
+| BaseRecalibrator |  | X | X | X |  | 
+| (UnifiedGenotyper/ HaplotypeCaller) |  | X |  |  |  | 
+| VariantRecalibrator |  | X | X |  | X | X
+| VariantEval | X |  |  |  |  | 
 
-```bash
-#---
-# Databases are stored here
-# E.g.: Information for 'hg19' is stored in data_dir/hg19/
-#
-# You can use tilde ('~') as first character to refer to your home directory. 
-# Also, a non-absolute path will be relative to config's file dir
-# 
-#---
-
-data.dir = /data/snpeff/
-```
-
-**1.1.2 Downloading SnpEff databases**
-> By default SnpEff automatically downloads and installs the database for you, so you don't need to do it manually.
-
-You can also see all available databases by running the following command (once SnpEff has been installed):  
-```java
-java -jar snpEff.jar databases
-```
-
-Databases can be downloaded in three different ways:
-1. The easiest way is to let SnpEff download and install databases automatically  
-2. You can pre-install databases manually using the 'SnpEff download' command (once SnpEff is installed). E.g. to donload the human genome database:  
-` java -jar snpEff.jar download GRCh38.76 `
-> Note: Current human genome version at the time of writng is GRCh38.76.
-3. Manual download: You can browse all available databases here. Make sure the database version matches your SnpEff version (e.g. do not use a 2.1 database with SnpEff 3.0).  
-
-**1.1.3 Usage example** 
-
-```java 
-sudo java -Xmx4g -jar snpEff.jar -c snpEff.config -v GRCh38.p7.RefSeq examples/cancer.vcf > examples/cancer.ann.vcf 
-```
-
-
-### 1.2 Snpsift
-
-Full Document => [official link](http://snpeff.sourceforge.net/SnpSift.html)
-***
 
 ## 2. Vep
 
