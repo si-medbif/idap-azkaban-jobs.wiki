@@ -145,17 +145,6 @@ Data Proc
 # มันสร้าง GCE เเล้ว build  data proc on top GCE อีกที
 ``` 
 
-**Pricing**  
-> #มันเอาค่า manage(dataproc) คิดเเยก เเละไปรวมกับ GCE อีกที    
-* GCE = คิดตาม rate เดิม 
-* dataproc(Cloud Dataproc charge) = # of vCPUs * hours * Cloud Dataproc price 
-**Total =  GCE + dataproc**  
-
-
-> ** Note**   
-> ถ้าเราใช้ระยะยาวไม่เเน่อาจจะต้องวางเเผนสร้าง cluster ขึ้นมาเป็นของตัวเอง 
-> เพื่อไม่ต้องเสียค่า data proc เเละ จัดการ instance เเละเพิ่มลด tools ได้เองตัวที่ผมเลือกกคือ ambari ถือว่าสดวกมาก
-
 
 ***
 ##    Startup Script 
