@@ -42,8 +42,9 @@ Hail + jupyer => http://discuss.hail.is/t/using-hail-with-jupyter-notebooks-on-g
 DataPrco pricing: https://cloud.google.com/dataproc/pricing#pricing_example   
 GCE pricing: https://cloud.google.com/compute/pricing   
 
-Hail
+### **Hail Only**
 cluster installation ใช้ [cloudtools](https://github.com/Nealelab/cloudtools)  
+> Don't forget ` pip install cloudtools`
 
 ```
 gcloud dataproc clusters create hail-test #ถ้าตั้งชื่อ cluster อะไรให้ใช้ชื่อนั้นในการ submit job
@@ -63,7 +64,7 @@ gcloud dataproc clusters create hail-test #ถ้าตั้งชื่อ clu
 **List cluster**   
 `gcloud dataproc clusters list`
 
-### Running a Hail job
+**Running a Hail job**
 **Finding the Hail files on the cloud**  
 1. ดูข้อมูล version ของ hail-spark.jar 
 ```
@@ -89,11 +90,11 @@ hc.read('gs://mybucket/myvds.vds').count()
 ```
 gcloud dataproc jobs submit pyspark   --cluster=hail-cluster --files=gs://hail-common/builds/0.1/jars/hail-0.1-ace8667d17e6-Spark-2.0.2.jar   --py-files=gs://hail-common/builds/0.1/python/hail-0.1-ace8667d17e6.zip   --properties="spark.driver.extraClassPath=./hail-0.1-ace8667d17e6-Spark-2.0.2.jar,spark.executor.extraClassPath=./hail-0.1-ace8667d17e6-Spark-2.0.2.jar"   myhailscript.py
 ```
+> **Optional **  
+> 1. A simple hail submission script that submits job using the latest version of Hail with minimal effort (usage: pyhail-submit <cluster> <py-files> ) can be downloaded at gs://hail-common/pyhail-submit.
+> 2. In addition, a newer /more complete python script to start hail jobs can be downloaded at` gs://hail-common/pyhail.py.`            
 
-**Optional **  
-1. A simple hail submission script that submits job using the latest version of Hail with minimal effort (usage: pyhail-submit <cluster> <py-files> ) can be downloaded at gs://hail-common/pyhail-submit.
-
-2. In addition, a newer /more complete python script to start hail jobs can be downloaded at` gs://hail-common/pyhail.py.` Usage:  
+Usage:  
 ```
 pyhail --help
 usage: pyhail [-h] [--script SCRIPT] [--inline INLINE] --cluster CLUSTER
@@ -107,12 +108,13 @@ optional arguments:
   --jar JAR             Jar file to use
   --pyhail PYHAIL       Pyhail zip file to use
   --add_scripts ADD_SCRIPTS Comma-separated list of additional python scripts to add.
-```
-**Jupyter**  
-Start up a cluster
+```  
 
-To start a Google Dataproc cluster with  Jupyter Notebook installed and configured for use with Hail, use the gs://hail-common/init_notebook.py initialization script while starting the cluster.
+### **Jupyter + Hail**  
+Start up a cluster   
 
+   To start a Google Dataproc cluster with  Jupyter Notebook installed and configured for use with Hail, use the gs://hail-common/init_notebook.py initialization script while starting the cluster.   
+```  
 gcloud dataproc clusters create hail-test
   --zone asia-southeast1-b 
   --master-machine-type n1-highmem-8 
@@ -126,35 +128,33 @@ gcloud dataproc clusters create hail-test
   --project pilotwgs 
   --properties "spark:spark.driver.extraJavaOptions=-Xss4M,spark:spark.executor.extraJavaOptions=-Xss4M,spark:spark.driver.memory=45g,spark:spark.driver.maxResultSize=30g,spark:spark.task.maxFailures=20,spark:spark.kryoserializer.buffer.max=1g,hdfs:dfs.replication=1" 
   --initialization-actions  gs://hail-common/init_notebook.py
+```  
 
+Connect to Jupyter Notebook    
+1. Connect to Notebook => `cluster connect testcluster notebook` 
+2.  [Cluster web interfaces](https://cloud.google.com/dataproc/docs/concepts/cluster-web-interfaces_
+Full document => [cloudtools ](https://github.com/Nealelab/cloudtools)  
 
-Connect to Jupyter Notebook
-1. ต้องทำ =>1. Cluster web interfaces หรือใช้ cloudtools
-อันนี้หลังจากทำ Cluster web interfaces. เสร็จ 
-
-******************** ยังไม่เสร็จดี ยุ่งยากเหลือเกิน  ***********************
-Optional 
-1. cloudtools (ตัวช่วย)
-The initialization script, as well as a small suite of helper scripts for working with Hail on Google Dataproc
-https://github.com/Nealelab/cloudtools
-
-#ใช้ในการเปืิด Cluster web interfaces and Jupyter
+``` 
+ใช้ในการเปืิด Cluster web interfaces and Jupyter
 1. pip install cloudtools
 2. cluster connect siriraj-cluster notebook --zone asia-southeast1-b
-
 2. Cluster web interfaces ( Apache Hadoop , Apache Spark)
 https://cloud.google.com/dataproc/docs/concepts/cluster-web-interfaces
 Data Proc 
- มันสร้าง GCE เเล้ว build  data proc on top GCE อีกที
+# มันสร้าง GCE เเล้ว build  data proc on top GCE อีกที
+``` 
 
-Pricing
-GCE = คิดตาม rate เดิม 
- dataproc(Cloud Dataproc charge) = # of vCPUs * hours * Cloud Dataproc price 
-Total =  GCE + dataproc
-มันเอาค่า manage(dataproc) คิดเเยก เเละไปรวมกับ GCE อีกที
-***** Note *******
-ถ้าเราใช้ระยะยาวไม่เเน่อาจจะต้องวางเเผนสร้าง cluster ขึ้นมาเป็นของตัวเอง 
-เพื่อไม่ต้องเสียค่า data proc เเละ จัดการ instance เเละเพิ่มลด tools ได้เองตัวที่ผมเลือกกคือ ambari ถือว่าสดวกมาก
+**Pricing**  
+> #มันเอาค่า manage(dataproc) คิดเเยก เเละไปรวมกับ GCE อีกที    
+* GCE = คิดตาม rate เดิม 
+* dataproc(Cloud Dataproc charge) = # of vCPUs * hours * Cloud Dataproc price 
+**Total =  GCE + dataproc**  
+
+
+> ** Note**   
+> ถ้าเราใช้ระยะยาวไม่เเน่อาจจะต้องวางเเผนสร้าง cluster ขึ้นมาเป็นของตัวเอง 
+> เพื่อไม่ต้องเสียค่า data proc เเละ จัดการ instance เเละเพิ่มลด tools ได้เองตัวที่ผมเลือกกคือ ambari ถือว่าสดวกมาก
 
 
 ***
