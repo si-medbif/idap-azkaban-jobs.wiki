@@ -32,21 +32,21 @@ Docker
 See  => [official link](https://hail.is/docs/stable/tutorials-landing.html)   
 
 
-## Pre-build Hail on GCP
+## Pre-build Hail on GCP (Optional)
 
-Hail with Jupyter notebooks on the Google Cloud Platform
-Document Ver: 0.1 
-Reference
-Doc => http://discuss.hail.is/t/using-hail-on-the-google-cloud-platform/
-Hail + jupyer => http://discuss.hail.is/t/using-hail-with-jupyter-notebooks-on-google-cloud/196
-DataPrco pricing: https://cloud.google.com/dataproc/pricing#pricing_example
-GCE pricing: https://cloud.google.com/compute/pricing
-** ถ้าอยากใช้งาน jupyter ให้ข้ามไป หัวข้อ jupyter 
+Hail with Jupyter notebooks on the Google Cloud Platform  
+Document Ver: 0.1  
+Reference   
+Doc => http://discuss.hail.is/t/using-hail-on-the-google-cloud-platform/  
+Hail + jupyer => http://discuss.hail.is/t/using-hail-with-jupyter-notebooks-on-google-cloud/196   
+DataPrco pricing: https://cloud.google.com/dataproc/pricing#pricing_example   
+GCE pricing: https://cloud.google.com/compute/pricing   
+
 Hail
-cluster installation ใช้ cloudtools
-#ตัวอย่าง ถ้าตั้งชื่อ cluster อะไรให้ใช้ชื่อนั้นในการ submit job
+cluster installation ใช้ [cloudtools](https://github.com/Nealelab/cloudtools)  
+
 ```
-gcloud dataproc clusters create hail-test 
+gcloud dataproc clusters create hail-test #ถ้าตั้งชื่อ cluster อะไรให้ใช้ชื่อนั้นในการ submit job
   --zone asia-southeast1-b 
   --master-machine-type n1-highmem-8 
   --master-boot-disk-size 100 
@@ -60,22 +60,27 @@ gcloud dataproc clusters create hail-test
   --properties "spark:spark.driver.extraJavaOptions=-Xss4M,spark:spark.executor.extraJavaOptions=-Xss4M,spark:spark.driver.memory=45g,spark:spark.driver.maxResultSize=30g,spark:spark.task.maxFailures=20,spark:spark.kryoserializer.buffer.max=1g,hdfs:dfs.replication=1" 
   --initialization-actions gs://hail-common/hail-init.sh
 ```
-list cluster 
-gcloud dataproc clusters list
-Running a Hail job
-Finding the Hail files on the cloud
+**List cluster**   
+`gcloud dataproc clusters list`
+
+### Running a Hail job
+**Finding the Hail files on the cloud**  
 1. ดูข้อมูล version ของ hail-spark.jar 
+```
 gsutil cp gs://hail-common/builds/0.1/latest-hash-spark-2.0.2.txt .
 cat latest-hash-spark-2.0.2.txt 
 # $HASH= ace8667d17e6
-เดี่ยวต้องใช้เลข hash value $HASH ในการ point 
-The Hail jar: gs://hail-common/builds/0.1/jars/hail-0.1-$HASH-Spark-2.1.0.jar
-The Hail python lib: gs://hail-common/builds/0.1/python/hail-0.1-$HASH.zip
 
-Submitting a Hail job
-ตัวอย่างสร้าง python script  myhailscript.py
-#ตั้งชื่อว่า myhailscript.py
+```
+> เดี่ยวต้องใช้เลข hash value $HASH ในการ point 
+* The Hail jar: gs://hail-common/builds/0.1/jars/hail-0.1-$HASH-Spark-2.1.0.jar
+* The Hail python lib: gs://hail-common/builds/0.1/python/hail-0.1-$HASH.zip
+
+**Submitting a Hail job  **  
+ตัวอย่างสร้าง python script  myhailscript.py  
+
 ```python
+#ตั้งชื่อว่า myhailscript.py
 from hail import *
 hc = HailContext()
 hc.read('gs://mybucket/myvds.vds').count()
