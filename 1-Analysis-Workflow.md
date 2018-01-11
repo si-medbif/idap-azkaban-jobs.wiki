@@ -4,6 +4,7 @@
 
 ## GATK-VarintCalling		
 status: ✔️ Ready	
+![Gatk](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-GATK.PNG)
 
 ## GATK-Combine-Genotyping-VQSR-Filtering
 status: ❌ Not Ready
