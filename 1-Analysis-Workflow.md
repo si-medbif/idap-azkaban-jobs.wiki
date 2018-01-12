@@ -3,14 +3,16 @@
 ***
 
 ## GATK-VarintCalling		
-status: ✔️ Ready	
+status: ✔️ Ready   
 ![Gatk](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-GATK.PNG)
+
 
 ## GATK-Combine-Genotyping-VQSR-Filtering
 status: ❌ Not Ready
 
 ## Mutect_Tumor		
 status: ✔️ Ready
+![Gatk](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-GATK.PNG)
 
 ## Mutect_Tumor_Normal		
 status: ❌ Not Ready
