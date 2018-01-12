@@ -9,7 +9,6 @@ Status: ✔️ Ready
 
 Input:  
 Output:  
-
 ## GATK-Combine-Genotyping-VQSR-Filtering
 Description:    
 status: ❌ Not Ready  
