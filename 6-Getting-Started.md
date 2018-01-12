@@ -1,5 +1,3 @@
-Welcome to the idap-azkaban-jobs wiki!
-
 
 ## Using azkaban
 Please consult this pages first!!  
