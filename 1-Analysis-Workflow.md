@@ -2,7 +2,8 @@
 
 ***
 
-## GATK-VarintCalling		
+## GATK-VarintCalling	
+Description: Germline 	
 status: ✔️ Ready   
 ![Gatk](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-GATK.PNG)
 
@@ -10,15 +11,13 @@ status: ✔️ Ready
 ## GATK-Combine-Genotyping-VQSR-Filtering
 status: ❌ Not Ready
 
-## Mutect_Tumor		
-status: ✔️ Ready
-![Gatk](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-GATK.PNG)
+## Mutect_Tumor	
+Description:	Call tumor only 
+status: ✔️ Ready  
+![Mutect](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1-Mutect.PNG)
 
 ## Mutect_Tumor_Normal		
 status: ❌ Not Ready
-
-## SpeedSeq_Align		
-status: ✔️ Ready
 
 ## SpeedSeq_Align_Var		
 status: ✔️ Ready
