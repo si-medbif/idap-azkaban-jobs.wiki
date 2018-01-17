@@ -71,8 +71,12 @@ sudo bin/azkaban-web-stop.sh
 ![start azkaban](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/1.%20azkaban%20server%20-start.JPG)   
 
 3. open `" http://External IP:8443 "`
->  example http://35.198.210.190:8443
+> http://35.198.210.190:8443    
+> username: kunaphas_kon   
+> password: kun@ph@$1   
+
 ![login ](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/3.%20azkaban%20home.JPG)   
+
 
 ### **Azkaban Executor**
 
