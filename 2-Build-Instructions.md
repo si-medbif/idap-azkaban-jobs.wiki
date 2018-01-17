@@ -7,7 +7,9 @@ Project=pilotwgs
 
 * Config all fields     
 ![create instance ](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/2.%20GC%20config%20instance.JPG)   
-
+* Boot Disk    
+Select boot image and adjust disk size    
+![ Boot Disk  ](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/3.%20GC%20config%20instance.JPG)   
 An example 
 ````
 Name:instance-variantcaller-1
@@ -21,10 +23,15 @@ Note:
 > 2. Selecting Machine Type see   
 [1 Variantcaller ](https://github.com/si-medbif/idap-azkaban-jobs/wiki/3-Annotation--instance)  
 [2 Annotation ](https://github.com/si-medbif/idap-azkaban-jobs/wiki/3-Annotation--instance)  
-[3 Analytic Tools](https://github.com/si-medbif/idap-azkaban-jobs/wiki/3-Annotation--instance)
+[3 Analytic Tools](https://github.com/si-medbif/idap-azkaban-jobs/wiki/3-Annotation--instance)   
 
-  
+* Finally
+Wait until new instance ready and you are good to go
+![ finish ](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/4.%20GC%20finish.JPG)   
+
+
 ### Label Convention
+![ Label   ](https://github.com/si-medbif/idap-azkaban-jobs/blob/master/Docs/3.%20GC%20config%20instance%20add-label.JPG)   
 **These are the key: value pair for GCE label.   **  
 We can add this during the instance creation from the console.  
 *   creator: (So we know who create the instance)  
@@ -41,7 +48,7 @@ We can add this during the instance creation from the console.
 * Label keys must start with a lowercase letter and international characters are allowed.   
 * Label keys cannot be empty.   
 
-Reference: https://cloud.google.com/compute/docs/labeling-resources
+Reference: https://cloud.google.com/compute/docs/labeling-resources 
 
 ***
 
