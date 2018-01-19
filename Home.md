@@ -9,7 +9,7 @@ We utilize Azkaban , Google Cloud and NGS data analysis tools in order to create
 [4.Analytic Tool instance](https://github.com/si-medbif/idap-azkaban-jobs/wiki/4-Analytic-Tool-instance)   
 [5.Variant-Caller-instance](https://github.com/si-medbif/idap-azkaban-jobs/wiki/5-Variant-Caller-instance)   
 ### Getting Start
-[6.Quick Start Guide ](https://github.com/si-medbif/idap-azkaban-jobs/wiki/6-Getting-Started)   
+[6.Quick Start](https://github.com/si-medbif/idap-azkaban-jobs/wiki/6-Quick-Start)   
 [7.Create-new-workflow](https://github.com/si-medbif/idap-azkaban-jobs/wiki/7.-Create-new-workflow)  
 ### System
 [Current-Release](https://github.com/si-medbif/idap-azkaban-jobs/wiki/Current-Release)  
