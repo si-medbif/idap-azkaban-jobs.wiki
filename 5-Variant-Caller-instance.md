@@ -13,7 +13,7 @@ Original image name =>  instance-variantcaller-master
 * Gatk
 * Mutect
 * Bwa
-* Samtoosl
+* Samtools
 * Picard
 * SpeedSeq
 
@@ -58,7 +58,7 @@ See => [download link](https://sourceforge.net/projects/bio-bwa/files/)
 **3.2 How to run / interpret**   
 See  => [official link](http://archive.broadinstitute.org/cancer/cga/mutect_run)    
 
-## 4. Samtoosl  
+## 4. Samtools  
 See full documents => [official link](http://samtools.sourceforge.net/)  
 
 **4.1 Installation**  
